@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kucaklama Animasyonu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f7d9ec, #d9e7f7);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+      color: #444;
+    }
+
+    button {
+      background: #ff7eb9;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4da6;
+    }
+
+    .progress-container {
+      width: 80%;
+      max-width: 400px;
+      background: #eee;
+      border-radius: 20px;
+      margin-top: 20px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .progress-bar {
+      height: 20px;
+      width: 0;
+      background: linear-gradient(90deg, #ff7eb9, #ff65a3);
+      border-radius: 20px;
+      transition: width 0.2s;
+    }
+
+    .hug {
+      display: none;
+      margin-top: 40px;
+      width: 220px;
+      max-width: 80%;
+      position: relative;
+    }
+
+    svg {
+      width: 100%;
+      height: auto;
+    }
+
+    .arms {
+      transform-origin: center;
+      animation: hugArms 1.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes hugArms {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(25deg); }
+    }
+
+    /* Kalpler animasyonu */
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      animation: floatUp 2s ease-in-out infinite;
+    }
+    .heart:nth-child(2) { left: 30%; animation-delay: 0.5s; }
+    .heart:nth-child(3) { left: 60%; animation-delay: 1s; }
+
+    @keyframes floatUp {
+      0% { bottom: 20px; opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { bottom: 120px; opacity: 0; transform: scale(0.8); }
+    }
+
+    /* Responsive ayarları */
+    @media (max-width: 600px) {
+      h1 { font-size: 1.5rem; }
+      button { padding: 10px 18px; font-size: 0.9rem; }
+      .hug { width: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Fatma Hanımmmmm... 💖🤗💞</h1>
+  <button onclick="startHug()">Kucaklama Gönder</button>
+
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="hug" id="hug">
+    <!-- Daha sevimli SVG Kucaklama İllüstrasyonu -->
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <!-- Yüz -->
+      <circle cx="100" cy="80" r="40" fill="#ffe0bd" stroke="#333" stroke-width="2"/>
+      <!-- Yanaklar -->
+      <circle cx="80" cy="85" r="6" fill="#ff9aa2" opacity="0.7"/>
+      <circle cx="120" cy="85" r="6" fill="#ff9aa2" opacity="0.7"/>
+      <!-- Gözler -->
+      <circle cx="85" cy="75" r="5" fill="#333"/>
+      <circle cx="115" cy="75" r="5" fill="#333"/>
+      <!-- Gülümseme -->
+      <path d="M82 95 Q100 115 118 95" stroke="#333" stroke-width="3" fill="transparent" stroke-linecap="round"/>
+      <!-- Kollar -->
+      <path class="arms" d="M60 120 Q40 150 70 170" stroke="#ff7eb9" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path class="arms" d="M140 120 Q160 150 130 170" stroke="#ff7eb9" stroke-width="14" stroke-linecap="round" fill="none"/>
+    </svg>
+
+    <!-- Kalpler -->
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">💞</div>
+  </div>
+
+  <script>
+    function startHug() {
+      const progressContainer = document.getElementById("progressContainer");
+      const progressBar = document.getElementById("progressBar");
+      const hug = document.getElementById("hug");
+
+      // Reset
+      progressContainer.style.display = "block";
+      progressBar.style.width = "0";
+      hug.style.display = "none";
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 5;
+        progressBar.style.width = progress + "%";
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          progressContainer.style.display = "none";
+          hug.style.display = "block";
+        }
+      }, 200);
+    }
+  </script>
+</body>
+</html>
